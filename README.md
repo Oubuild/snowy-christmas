@@ -1,7 +1,8 @@
 # 圣诞树 · 完整扒站存档
 
-仓库：https://github.com/Oubuild/dongqing-christmas
-来源：<https://dongqingshengdan.grok.me/>（Grok App Builder 项目，作者 [@DongQingAsk](https://x.com/DongQingAsk)，项目 ID `01a26d78-e2f4-76c3-bb47-6b2df4cca552`）
+仓库：https://github.com/Oubuild/snowy-christmas
+原作者：[@DongQingAsk](https://x.com/DongQingAsk)（Grok App Builder 项目，仅作技术研究与离线存档）
+来源：<https://dongqingshengdan.grok.me/>，项目 ID `01a26d78-e2f4-76c3-bb47-6b2df4cca552`
 
 扒取时间：2026-12-13。**已离线验证**：全站零外部依赖（字体、背景图、音频全部内联），`christmas.html` 单文件双击即可完整运行。外壳页 `index.html` 用的是绝对路径 `/assets/...`，必须经本地 HTTP 服务从**根路径**打开。
 
