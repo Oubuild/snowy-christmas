@@ -1,0 +1,1 @@
+import{n as e,t}from"./index-DhpuoruA.js";var n=e();function r(){return typeof window>`u`?`/christmas.html`:`${t(window.location.hostname,window.location.pathname)??``}/christmas.html`}function i(){return(0,n.jsx)(`iframe`,{className:`scene-frame`,title:`雪夜圣诞树`,src:r(),allow:`fullscreen; autoplay`})}export{i as component};
