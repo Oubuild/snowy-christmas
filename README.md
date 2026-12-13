@@ -17,6 +17,20 @@ open http://127.0.0.1:8899/               # 外壳（React + iframe），就是�
 - 外壳页必须走 `/`，**不能**访问 `/index.html`：TanStack Router 只注册了 `/` 一条路由，指向 `/index.html` 会返回 `Not Found`；`file://` 打开同理（iframe 的 `/christmas.html` 会被解析成磁盘根目录）。
 - 线上站点会多两个请求：`grok.com/.../extensions.js` 和 Grok 的 remix-eligibility 统计接口，都已从 `index.html` 里删掉（原样保留在 `index.remote.html`）。它们只影响 Grok 平台侧的统计/二次创作按钮，与画面无关。
 
+## 公开部署
+
+**地址：<https://oubuild.github.io/snowy-christmas/>**（公开仓库，GitHub Pages，源为 `gh-pages` 分支）
+
+```bash
+./scripts/build-gh-pages.sh   # 从 main 生成 gh-pages 并推送
+```
+
+`gh-pages` 分支上只有 4 个文件：`index.html`、`christmas.html`、`favicon.svg`、`og.jpg`，其中 **`index.html` 就是 `christmas.html` 的副本**——公开入口直接发场景本体，不套外壳。
+
+原因：外壳页的路由水合依赖 Grok 预览域名的前缀重写。bundle 里写死了 hostname 白名单（`preview.grok.genai.mil` 等），只有命中时才会把 `<repo>/` 前缀剥掉；挂在 `oubuild.github.io/<repo>/` 子路径下时重写函数返回 `undefined`，路由匹配不上，水合后整页变成路由的 `Not Found`。所以 `assets/` 里那 450 KB 框架产物在 gh-pages 上无用，未发布；想用外壳只能自己改路由前缀逻辑。
+
+效果等价：外壳本身没有可见 UI，只是一个全屏 `<iframe>`，场景本体直接当入口页反而少一层嵌套，全屏、音频、拖拽旋转都一样工作。
+
 ## 文件结构
 
 ```
